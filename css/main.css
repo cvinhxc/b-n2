@@ -227,29 +227,31 @@ input:checked + .slider::after {
 
 h1 {
     font-family: var(--font-heading);
-    font-size: 7em;
+    font-size: 9em;
     font-weight: 900;
     line-height: 0.9;
-    margin: 0 0 10px 0;
-    letter-spacing: -2px;
+    letter-spacing: -1px;
+    color: var(--color-text);
+    margin-left: 25px;
 }
 
 .name-highlight {
     font-family: var(--font-heading);
-    font-size: 2.5em;
-    font-weight: 700;
-    margin-bottom: 30px;
-    background-image: linear-gradient(90deg, var(--color-name-start), var(--color-name-end));
+    font-size: 80px;
+    font-weight: 900;
+    background-image: linear-gradient(90deg, var(--color-name-start), var(--color-toggle-yellow));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-block;
+    margin-left: 25px;
 }
 
 .social-icons {
-    margin-top: 25px; 
-    margin-bottom: 0; 
+    margin-top: 15px;
+    margin-bottom: 0;
+    margin-left: 25px;
     display: flex;
-    gap: 40px; 
+    gap: 65px;
 }
 
 .social-icons a {
@@ -305,11 +307,15 @@ h1 {
 }
 
 .hero-profile-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain; 
-    object-position: center; 
-    display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;      /* chiếm toàn bộ khung ngang */
+        height: 100%;     /* chiếm toàn bộ khung dọc */
+        object-fit: contain; /* hiển thị toàn bộ ảnh, không cắt */
+        object-position: center; /* căn giữa ảnh */
+        display: block;
+      
 }
 
 .graphic-placeholder {
@@ -486,86 +492,96 @@ h1 {
 /* 5. SKILLS SECTION */
 /* ========================================================================= */
 
-.skills-section {
-    padding-bottom: 80px;
-}
+:root{
+    --percent: 97; 
+    --thickness: 12px;
+    --color-dark: #1e1e1e; 
+    --color-primary-text: #ffffff;  }
 
-.skills-grid {
+  .skills-section {
+    padding-bottom: 80px;
+  }
+
+  .skills-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); 
+    grid-template-columns: repeat(2, 1fr);
     justify-content: center;
     gap: 30px;
-}
+  }
 
-.skill-card {
+  .skill-card {
     display: flex;
-    flex-direction: row; 
+    flex-direction: row;
     align-items: flex-start;
     text-align: left;
     padding: 30px;
     background-color: var(--color-dark);
     border-radius: 12px;
     border: 1px solid #353131;
-    height: 100%; 
-}
+    height: 100%;
+  }
 
-.skill-meter {
+  .skill-meter {
     width: 100px;
     height: 100px;
-    min-width: 100px; 
+    min-width: 100px;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
     margin-bottom: 0;
-    margin-right: 25px; 
-    background: conic-gradient(
-        var(--color-highlight-start) 0%,
-        var(--color-highlight-end) calc(var(--percent) * 1%), 
-        transparent calc(var(--percent) * 1%),
-        transparent 100%
-    );
-    &::before {
-        content: "";
-        position: absolute;
-        width: 75%; 
-        height: 75%;
-        background-color: var(--color-dark);
-        border-radius: 50%;
-    }
-}
+    margin-right: 25px;
+    background: conic-gradient(from 225deg, var(--color-name-start) 0%, var(--color-yellow) calc(var(--percent) * 1%), transparent calc(var(--percent) * 1%), transparent 100%);
+    
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25);
+  }
 
-.percent-text {
+ 
+  .skill-meter::before {
+    content: "";
+    position: absolute;
+    left: var(--thickness);
+    right: var(--thickness);
+    top: var(--thickness);
+    bottom: var(--thickness);
+    background: var(--color-dark); 
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .percent-text {
     position: relative;
-    font-family: var(--font-heading);
-    font-size: 1.5em; 
+    font-family: var(--font-heading, system-ui, sans-serif);
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--color-primary-text);
-    z-index: 1;
-}
+    z-index: 2;
+    line-height: 1;
+  }
 
-.skill-info {
+  /* phần thông tin kỹ năng */
+  .skill-info {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding-top: 5px; 
-}
+    padding-top: 5px;
+  }
 
-.skill-name {
-    font-family: var(--font-heading);
-    font-size: 1.5em;
+  .skill-name {
+    font-family: var(--font-heading, system-ui, sans-serif);
+    font-size: 1.2rem;
     font-weight: 700;
-    margin-bottom: 5px; 
+    margin-bottom: 5px;
     line-height: 1.2;
-}
+  }
 
-.skill-description {
+  .skill-description {
     font-size: 0.9em;
     font-weight: 400;
     color: #b0b0b0;
-}
+  }
 
 /* ========================================================================= */
 /* 6. ABOUT ME SECTION */
@@ -833,7 +849,7 @@ h1 {
 }
 
 .main-footer {
-    background-color: var(--color-black);
+    background-color: var(--color-card-border);
     display: flex;
     justify-content: space-between; 
     align-items: center;
